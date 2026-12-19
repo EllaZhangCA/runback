@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "runback",
+  "title": "Runback | GitHub Actions",
+  "role": "Developers checking public repositories before a release",
+  "saves": "Comparing recent GitHub Actions runs and drilling through logs to find the first failed step.",
+  "summary": "Find the first failed step on a public repo's latest push. Requires the Runback helper on this device.",
+  "author": {
+    "name": "Ez"
+  },
+  "derived_from": "local-service-template",
+  "tier": 3,
+  "permissions": [
+    "network",
+    "opens_links:github.com"
+  ],
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "min_bolt_version": "1.0.0",
+  "requires": [
+    {
+      "interpreter": "python",
+      "min_version": "3.9"
+    }
+  ],
+  "tests": []
+}

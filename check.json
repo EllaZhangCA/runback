@@ -1,0 +1,112 @@
+{
+  "script": "scripts/runback__app.py",
+  "interpreter": "python3",
+  "manifest_actions": 2,
+  "kit": "scripts/bolt_app_kit.py",
+  "fixture": true,
+  "cases": [
+    {
+      "name": "choose a repository",
+      "args": [
+        "overview"
+      ],
+      "expect": {
+        "text_present": [
+          "Enter to inspect",
+          "cli/cli"
+        ]
+      }
+    },
+    {
+      "name": "typed input stays local until Enter",
+      "args": [
+        "acme/widgets"
+      ],
+      "expect": {
+        "text_present": [
+          "acme/widgets",
+          "Default branch"
+        ]
+      }
+    },
+    {
+      "name": "inspect push history",
+      "args": [
+        "runs",
+        "acme._widgets"
+      ],
+      "expect": {
+        "text_present": [
+          "Still failing",
+          "Recovered",
+          "Pending",
+          "Package",
+          "71.1.p68.1.acme._widgets"
+        ]
+      }
+    },
+    {
+      "name": "pin a job to one attempt",
+      "args": [
+        "jobs",
+        "71.1.p68.1.acme._widgets"
+      ],
+      "expect": {
+        "text_present": [
+          "Verify exports",
+          "Same first failed step",
+          "Wheel",
+          "Lint",
+          "/job/2"
+        ]
+      }
+    },
+    {
+      "name": "do not claim empty means success",
+      "args": [
+        "jobs",
+        "69.1.acme._widgets"
+      ],
+      "expect": {
+        "text_present": [
+          "No jobs reported"
+        ]
+      }
+    },
+    {
+      "name": "no untrusted paths",
+      "args": [
+        "runs",
+        "acme._.."
+      ],
+      "expect": {
+        "text_present": [
+          "Use a public owner/repo"
+        ]
+      }
+    },
+    {
+      "name": "no URLs",
+      "args": [
+        "https://example.com"
+      ],
+      "expect": {
+        "text_present": [
+          "No request sent"
+        ]
+      }
+    },
+    {
+      "name": "upstream unavailable",
+      "args": [
+        "runs",
+        "sample._missing"
+      ],
+      "expect": {
+        "text_present": [
+          "No sample for this selection"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+# Runback. Generated with python scripts/runback__app.py --emit-yaml
+schema_version: 1
+runtime: http_local
+id: runback
+chip: runback
+title: "Runback | GitHub Actions"
+icon: Activity
+description: "Which checks are still failing? Start the Runback helper, then choose a public repository."
+placeholder_examples: ["cli/cli", "rust-lang/rust"]
+emits: Generic
+args:
+  - { name: view, from: "query.word(0)", default: overview }
+  - { name: arg, from: "query.word(1)", default: "-" }
+  - { name: arg2, from: "query.word(2)", default: "-" }
+http:
+  host: 127.0.0.1
+  port: 47863
+  request: { method: GET, path: "/runback?view={{view}}&arg={{arg}}&arg2={{arg2}}" }
+  headers: { X-Runback: boltex }
+  parse: json
+  rows_path: rows
+  timeout_seconds: 19
+presentation:
+  widget: list
+  title_field: title
+  subtitle_field: subtitle
+  view_arg: view
+  right_widget:
+    kind: entity_preview
+    mode: selected_row
+    bind:
+      title: "{{row.headline}}"
+      subtitle: "{{row.scope}}"
+      fields:
+        - { label: "Source", value: "{{row.hint}}" }
+        - { label: "Scope", value: "{{row.extra}}" }
+      body: "{{row.body}}"
+  views:
+    overview:
+      right_widget:
+        kind: entity_preview
+        mode: selected_row
+        bind:
+          title: "{{row.headline}}"
+          subtitle: "{{row.scope}}"
+          fields:
+            - { label: "Source", value: "{{row.hint}}" }
+            - { label: "Scope", value: "{{row.extra}}" }
+          body: "{{row.body}}"
+    runs:
+      right_widget:
+        kind: entity_preview
+        mode: selected_row
+        bind:
+          title: "{{row.headline}}"
+          subtitle: "{{row.scope}}"
+          fields:
+            - { label: "Started", value: "{{row.hint}}" }
+            - { label: "Newest first", value: "{{row.extra}}" }
+          body: "{{row.body}}"
+    jobs:
+      right_widget:
+        kind: entity_preview
+        mode: selected_row
+        bind:
+          title: "{{row.headline}}"
+          subtitle: "{{row.scope}}"
+          fields:
+            - { label: "Run", value: "{{row.hint}}" }
+            - { label: "Steps", value: "{{row.extra}}" }
+          body: "{{row.body}}"
+          actions: [open, copy]
+actions:
+  - { id: open, kind: url, target: row, label: GitHub, url_template: "https://github.com/{{row.github_path}}" }
+  - { id: copy, kind: composer, target: row, label: Handoff, insert: "{{row.copy_text}}" }

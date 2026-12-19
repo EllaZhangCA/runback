@@ -1,0 +1,17 @@
+{
+  "app": {
+    "id": "runback",
+    "chip": "runback",
+    "title": "Runback | GitHub Actions",
+    "icon": "Activity",
+    "description": "See which GitHub workflows are still failing. Enter a public owner/repo or choose a repository.",
+    "timeout": 18
+  },
+  "api": {
+    "fixture_default": false
+  },
+  "repos": [
+    "https://github.com/SparcleHQ/bolt-apps",
+    "https://github.com/cli/cli"
+  ]
+}
